@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   checks:
-    name: Lint, typecheck, test and build
+    name: Lint, typecheck, unit tests, build and e2e
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -37,14 +37,12 @@ jobs:
       - name: Unit tests
         run: npm test
 
-      - name: Production build
-        run: npm run build
-
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
-      # With CI set, Playwright builds and serves the production app itself.
-      - name: E2E tests
+      # With CI set, Playwright runs `npm run build && npm run start`, so this
+      # step is also the production build check.
+      - name: Production build and E2E tests
         run: npm run test:e2e
 
       - name: Upload Playwright traces
