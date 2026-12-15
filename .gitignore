@@ -45,3 +45,7 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# local AI tooling output and per-user settings
+/.playwright-mcp/
+.claude/settings.local.json

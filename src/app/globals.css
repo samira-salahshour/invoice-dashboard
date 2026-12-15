@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* zinc-50 / zinc-950: the page background behind white or zinc-900 cards. */
+  --background: #fafafa;
+  --foreground: #18181b;
+  color-scheme: light dark;
 }
 
 @theme inline {
@@ -14,13 +16,24 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #09090b;
+    --foreground: #f4f4f5;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Keep anchor and focus targets clear of the sticky top bar (h-14) below lg. */
+html {
+  scroll-padding-top: 4rem;
+}
+
+@media (min-width: 64rem) {
+  html {
+    scroll-padding-top: 0;
+  }
 }
